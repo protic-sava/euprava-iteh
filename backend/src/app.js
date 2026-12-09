@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { config } from './config.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import stationsRoutes from './modules/stations/stations.routes.js';
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/stations', stationsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
