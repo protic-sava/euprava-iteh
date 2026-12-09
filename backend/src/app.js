@@ -6,6 +6,7 @@ import { config } from './config.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import stationsRoutes from './modules/stations/stations.routes.js';
+import appointmentsRoutes from './modules/appointments/appointments.routes.js';
 import birthCertificatesRoutes from './modules/birthCertificates/birthCertificates.routes.js';
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/stations', stationsRoutes);
+app.use('/api/appointments', appointmentsRoutes);
 app.use('/api/birth-certificates', birthCertificatesRoutes);
 
 app.use(notFoundHandler);
