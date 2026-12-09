@@ -1,17 +1,16 @@
 import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
 
 function Placeholder() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="text-2xl font-semibold">eUprava</h1>
-    </div>
-  );
+  return <h1 className="text-2xl font-semibold">Dobrodošli na eUpravu</h1>;
 }
 
 export default function App() {
   return (
     <Routes>
-      <Route path="*" element={<Placeholder />} />
+      <Route element={<Layout />}>
+        <Route path="*" element={<Placeholder />} />
+      </Route>
     </Routes>
   );
 }
