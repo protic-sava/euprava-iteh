@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { validate } from '../../middleware/validate.js';
 import { authenticate, authorize } from '../../middleware/auth.js';
-import { createAppointmentSchema, idParamsSchema } from './appointments.schemas.js';
+import {
+  createAppointmentSchema,
+  idParamsSchema,
+  listQuerySchema,
+  updateStatusSchema,
+} from './appointments.schemas.js';
 import * as service from './appointments.service.js';
 
 const router = Router();
@@ -32,6 +37,24 @@ router.patch(
   validate({ params: idParamsSchema }),
   asyncHandler(async (req, res) => {
     res.json(await service.cancelByCitizen(req.params.id, req.user.id));
+  }),
+);
+
+router.get(
+  '/',
+  authorize('OFFICER', 'ADMIN'),
+  validate({ query: listQuerySchema }),
+  asyncHandler(async (req, res) => {
+    res.json(await service.listAll(req.query));
+  }),
+);
+
+router.patch(
+  '/:id/status',
+  authorize('OFFICER', 'ADMIN'),
+  validate({ params: idParamsSchema, body: updateStatusSchema }),
+  asyncHandler(async (req, res) => {
+    res.json(await service.updateStatus(req.params.id, req.user, req.body));
   }),
 );
 

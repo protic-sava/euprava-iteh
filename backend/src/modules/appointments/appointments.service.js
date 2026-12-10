@@ -5,6 +5,13 @@ import { checkBookableDate, generateSlots, shortTime, todayLocal } from './slots
 
 const ACTIVE = ['BOOKED', 'CONFIRMED'];
 
+const ALLOWED_TRANSITIONS = {
+  BOOKED: ['CONFIRMED', 'CANCELLED'],
+  CONFIRMED: ['COMPLETED', 'CANCELLED'],
+  CANCELLED: [],
+  COMPLETED: [],
+};
+
 const SELECT_APPOINTMENT = `
   SELECT a.*,
          s.name AS station_name, s.city AS station_city, s.address AS station_address,
@@ -100,5 +107,47 @@ export async function cancelByCitizen(id, userId) {
   }
 
   await query(`UPDATE appointments SET status = 'CANCELLED', updated_at = now() WHERE id = $1`, [id]);
+  return toAppointmentDto(await findRow(id));
+}
+
+export async function listAll({ stationId, date, status }) {
+  const conditions = [];
+  const params = [];
+  if (stationId) {
+    params.push(stationId);
+    conditions.push(`a.station_id = $${params.length}`);
+  }
+  if (date) {
+    params.push(date);
+    conditions.push(`a.appointment_date = $${params.length}`);
+  }
+  if (status) {
+    params.push(status);
+    conditions.push(`a.status = $${params.length}`);
+  }
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+  const { rows } = await query(
+    `${SELECT_APPOINTMENT} ${where} ORDER BY a.appointment_date, a.start_time, s.name LIMIT 500`,
+    params,
+  );
+  return rows.map(toAppointmentDto);
+}
+
+export async function updateStatus(id, officer, { status, officerNote }) {
+  const row = await findRow(id);
+  if (!ALLOWED_TRANSITIONS[row.status].includes(status)) {
+    throw badRequest('Ova promena statusa nije dozvoljena.');
+  }
+  if (status === 'COMPLETED' && row.appointment_date > todayLocal()) {
+    throw badRequest('Termin se može označiti kao završen tek na dan termina.');
+  }
+
+  await query(
+    `UPDATE appointments
+     SET status = $2, officer_note = COALESCE(NULLIF($3, ''), officer_note), handled_by = $4, updated_at = now()
+     WHERE id = $1`,
+    [id, status, officerNote || '', officer.id],
+  );
   return toAppointmentDto(await findRow(id));
 }
