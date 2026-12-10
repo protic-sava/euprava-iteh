@@ -3,6 +3,8 @@ import Layout from './components/Layout.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import NotFound from './pages/NotFound.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import BookAppointment from './pages/appointments/BookAppointment.jsx';
 
 function Home() {
   return <h1 className="text-2xl font-semibold">Dobrodošli na eUpravu</h1>;
@@ -15,6 +17,11 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="prijava" element={<Login />} />
         <Route path="registracija" element={<Register />} />
+
+        <Route element={<ProtectedRoute roles={['CITIZEN']} />}>
+          <Route path="termini/novi" element={<BookAppointment />} />
+        </Route>
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
