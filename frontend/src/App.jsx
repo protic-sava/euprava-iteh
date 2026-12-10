@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -8,10 +9,6 @@ import BookAppointment from './pages/appointments/BookAppointment.jsx';
 import MyAppointments from './pages/appointments/MyAppointments.jsx';
 import NewCertificateRequest from './pages/certificates/NewCertificateRequest.jsx';
 import MyCertificateRequests from './pages/certificates/MyCertificateRequests.jsx';
-
-function Home() {
-  return <h1 className="text-2xl font-semibold">Dobrodošli na eUpravu</h1>;
-}
 
 export default function App() {
   return (
