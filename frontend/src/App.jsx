@@ -5,6 +5,8 @@ import Register from './pages/Register.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import BookAppointment from './pages/appointments/BookAppointment.jsx';
+import NewCertificateRequest from './pages/certificates/NewCertificateRequest.jsx';
+import MyCertificateRequests from './pages/certificates/MyCertificateRequests.jsx';
 
 function Home() {
   return <h1 className="text-2xl font-semibold">Dobrodošli na eUpravu</h1>;
@@ -20,6 +22,8 @@ export default function App() {
 
         <Route element={<ProtectedRoute roles={['CITIZEN']} />}>
           <Route path="termini/novi" element={<BookAppointment />} />
+          <Route path="izvodi" element={<MyCertificateRequests />} />
+          <Route path="izvodi/novi" element={<NewCertificateRequest />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

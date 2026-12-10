@@ -42,3 +42,29 @@ export const APPOINTMENT_STATUS = {
   CANCELLED: { label: 'Otkazan', color: 'red' },
   COMPLETED: { label: 'Završen', color: 'gray' },
 };
+
+export const REQUEST_STATUS = {
+  SUBMITTED: { label: 'Podnet', color: 'blue' },
+  IN_PROGRESS: { label: 'U obradi', color: 'amber' },
+  APPROVED: { label: 'Izdat', color: 'green' },
+  REJECTED: { label: 'Odbijen', color: 'red' },
+};
+
+export const CERTIFICATE_PURPOSES = [
+  'Lična dokumenta (lična karta, pasoš)',
+  'Zaključenje braka',
+  'Upis u školu ili na fakultet',
+  'Zapošljavanje',
+  'Ostvarivanje prava iz socijalne zaštite',
+  'Ostavinski postupak',
+  'Upotreba u inostranstvu',
+];
+
+export function birthDateFromJmbg(jmbg) {
+  if (!/^\d{13}$/.test(jmbg)) return '';
+  const day = jmbg.slice(0, 2);
+  const month = jmbg.slice(2, 4);
+  const y = Number(jmbg.slice(4, 7));
+  const year = y >= 800 ? 1000 + y : 2000 + y;
+  return `${year}-${month}-${day}`;
+}

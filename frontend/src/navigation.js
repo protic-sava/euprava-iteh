@@ -6,7 +6,7 @@ export const ROLE_LABELS = {
 
 export const navigation = {
   guest: [],
-  CITIZEN: [],
+  CITIZEN: [{ to: '/izvodi', label: 'Izvodi' }],
   OFFICER: [],
   ADMIN: [],
 };
