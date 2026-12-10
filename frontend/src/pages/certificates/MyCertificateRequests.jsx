@@ -3,7 +3,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { Alert, EmptyState, PageHeader, Spinner } from '../../components/ui.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
+import { DownloadIcon } from '../../components/icons.jsx';
 import { formatDate, formatDateTime, REQUEST_STATUS } from '../../utils/format.js';
+import { downloadCertificate } from './downloadCertificate.js';
 
 export default function MyCertificateRequests() {
   const location = useLocation();
@@ -74,6 +76,16 @@ export default function MyCertificateRequests() {
               <div className="text-sm text-slate-500 dark:text-slate-400 sm:text-right">
                 <p>Podnet {formatDateTime(r.createdAt)}</p>
                 {r.certificateNumber && <p className="font-medium text-slate-700 dark:text-slate-200">Br. {r.certificateNumber}</p>}
+                {r.status === 'APPROVED' && (
+                  <button
+                    type="button"
+                    className="btn-primary btn-sm mt-3"
+                    onClick={() => downloadCertificate(r).catch((err) => setError(err.message))}
+                  >
+                    <DownloadIcon className="h-4 w-4" />
+                    Preuzmi PDF
+                  </button>
+                )}
               </div>
             </div>
           </div>

@@ -9,6 +9,8 @@ import {
   updateStatusSchema,
 } from './birthCertificates.schemas.js';
 import * as service from './birthCertificates.service.js';
+import { writeCertificatePdf } from './certificatePdf.js';
+import { badRequest } from '../../utils/httpError.js';
 
 const router = Router();
 
@@ -46,6 +48,21 @@ router.get(
   asyncHandler(async (req, res) => {
     const row = await service.getForUser(req.params.id, req.user);
     res.json(service.toRequestDto(row));
+  }),
+);
+
+router.get(
+  '/:id/pdf',
+  validate({ params: idParamsSchema }),
+  asyncHandler(async (req, res) => {
+    const row = await service.getForUser(req.params.id, req.user);
+    if (row.status !== 'APPROVED') {
+      throw badRequest('Izvod još nije izdat.');
+    }
+    const request = service.toRequestDto(row);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="izvod-${request.certificateNumber}.pdf"`);
+    writeCertificatePdf(request, res);
   }),
 );
 
