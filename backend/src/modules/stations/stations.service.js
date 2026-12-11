@@ -7,6 +7,7 @@ export const toStationDto = (row) => ({
   name: row.name,
   city: row.city,
   address: row.address,
+  phone: row.phone,
   opensAt: shortTime(row.opens_at),
   closesAt: shortTime(row.closes_at),
   slotMinutes: row.slot_minutes,

@@ -10,6 +10,7 @@ import stationsRoutes from './modules/stations/stations.routes.js';
 import appointmentsRoutes from './modules/appointments/appointments.routes.js';
 import issuesRoutes from './modules/issues/issues.routes.js';
 import birthCertificatesRoutes from './modules/birthCertificates/birthCertificates.routes.js';
+import adminRoutes from './modules/admin/admin.routes.js';
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use('/api/stations', stationsRoutes);
 app.use('/api/appointments', appointmentsRoutes);
 app.use('/api/birth-certificates', birthCertificatesRoutes);
 app.use('/api/issues', issuesRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
