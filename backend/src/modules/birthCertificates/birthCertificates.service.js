@@ -1,5 +1,7 @@
 import { query } from '../../db/pool.js';
 import { badRequest, forbidden, notFound } from '../../utils/httpError.js';
+import { sendMail } from '../notifications/mailer.js';
+import { certificateEmail } from '../notifications/templates.js';
 
 const ALLOWED_TRANSITIONS = {
   SUBMITTED: ['IN_PROGRESS', 'REJECTED'],
@@ -127,5 +129,9 @@ export async function updateStatus(id, officer, { status, officerNote }) {
     [id, status, officerNote || '', officer.id, approved, formatCertificateNumber(id)],
   );
 
-  return toRequestDto(await findRow(id));
+  const request = toRequestDto(await findRow(id));
+  if (status === 'APPROVED' || status === 'REJECTED') {
+    void sendMail({ to: request.applicant.email, ...certificateEmail(request) });
+  }
+  return request;
 }

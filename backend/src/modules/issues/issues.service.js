@@ -1,5 +1,7 @@
 import { query, withTransaction } from '../../db/pool.js';
 import { badRequest, forbidden, notFound } from '../../utils/httpError.js';
+import { sendMail } from '../notifications/mailer.js';
+import { issueEmail } from '../notifications/templates.js';
 
 const ALLOWED_TRANSITIONS = {
   REPORTED: ['IN_PROGRESS', 'REJECTED'],
@@ -163,5 +165,7 @@ export async function updateStatus(id, officer, { status, comment }) {
     );
   });
 
-  return getIssue(id, officer);
+  const issue = await getIssue(id, officer);
+  void sendMail({ to: issue.reporter.email, ...issueEmail(issue, issue.reporter, comment) });
+  return issue;
 }
