@@ -2,6 +2,12 @@ import { query, withTransaction } from '../../db/pool.js';
 import { badRequest, conflict, forbidden, notFound } from '../../utils/httpError.js';
 import { countBookedSlots, getStationRow } from '../stations/stations.service.js';
 import { checkBookableDate, generateSlots, shortTime, todayLocal } from './slots.js';
+import { sendMail } from '../notifications/mailer.js';
+import { appointmentEmail } from '../notifications/templates.js';
+
+function notifyCitizen(appointment, status) {
+  void sendMail({ to: appointment.citizen.email, ...appointmentEmail(appointment, status) });
+}
 
 const ACTIVE = ['BOOKED', 'CONFIRMED'];
 
@@ -87,7 +93,9 @@ export async function bookAppointment(userId, data) {
     }
   });
 
-  return toAppointmentDto(await findRow(id));
+  const appointment = toAppointmentDto(await findRow(id));
+  notifyCitizen(appointment, 'BOOKED');
+  return appointment;
 }
 
 export async function listForUser(userId) {
@@ -149,5 +157,8 @@ export async function updateStatus(id, officer, { status, officerNote }) {
      WHERE id = $1`,
     [id, status, officerNote || '', officer.id],
   );
-  return toAppointmentDto(await findRow(id));
+
+  const appointment = toAppointmentDto(await findRow(id));
+  if (status !== 'COMPLETED') notifyCitizen(appointment, status);
+  return appointment;
 }
