@@ -68,3 +68,10 @@ export function birthDateFromJmbg(jmbg) {
   const year = y >= 800 ? 1000 + y : 2000 + y;
   return `${year}-${month}-${day}`;
 }
+
+export const ISSUE_STATUS = {
+  REPORTED: { label: 'Prijavljeno', color: 'blue', hex: '#1d54f1' },
+  IN_PROGRESS: { label: 'U rešavanju', color: 'amber', hex: '#d97706' },
+  RESOLVED: { label: 'Rešeno', color: 'green', hex: '#059669' },
+  REJECTED: { label: 'Odbijeno', color: 'red', hex: '#dc2626' },
+};

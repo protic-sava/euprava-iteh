@@ -5,10 +5,12 @@ export const ROLE_LABELS = {
 };
 
 export const navigation = {
-  guest: [],
+  guest: [{ to: '/mapa', label: 'Mapa prijava' }],
   CITIZEN: [
     { to: '/termini', label: 'Termini' },
     { to: '/izvodi', label: 'Izvodi' },
+    { to: '/prijave', label: 'Moje prijave' },
+    { to: '/mapa', label: 'Mapa prijava' },
   ],
   OFFICER: [
     { to: '/sluzbenik/termini', label: 'Termini' },
