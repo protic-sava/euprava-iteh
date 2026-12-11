@@ -49,3 +49,7 @@
     @apply bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400;
   }
 }
+
+.leaflet-container {
+  font-family: inherit;
+}
