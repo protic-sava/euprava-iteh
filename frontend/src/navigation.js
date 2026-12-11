@@ -15,9 +15,11 @@ export const navigation = {
   OFFICER: [
     { to: '/sluzbenik/termini', label: 'Termini' },
     { to: '/sluzbenik/izvodi', label: 'Izvodi' },
+    { to: '/sluzbenik/prijave', label: 'Prijave' },
   ],
   ADMIN: [
     { to: '/sluzbenik/termini', label: 'Termini' },
     { to: '/sluzbenik/izvodi', label: 'Izvodi' },
+    { to: '/sluzbenik/prijave', label: 'Prijave' },
   ],
 };
