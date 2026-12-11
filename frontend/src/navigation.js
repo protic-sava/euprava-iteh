@@ -10,6 +10,12 @@ export const navigation = {
     { to: '/termini', label: 'Termini' },
     { to: '/izvodi', label: 'Izvodi' },
   ],
-  OFFICER: [{ to: '/sluzbenik/termini', label: 'Termini' }],
-  ADMIN: [{ to: '/sluzbenik/termini', label: 'Termini' }],
+  OFFICER: [
+    { to: '/sluzbenik/termini', label: 'Termini' },
+    { to: '/sluzbenik/izvodi', label: 'Izvodi' },
+  ],
+  ADMIN: [
+    { to: '/sluzbenik/termini', label: 'Termini' },
+    { to: '/sluzbenik/izvodi', label: 'Izvodi' },
+  ],
 };

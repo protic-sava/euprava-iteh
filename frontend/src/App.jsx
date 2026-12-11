@@ -9,6 +9,7 @@ import BookAppointment from './pages/appointments/BookAppointment.jsx';
 import MyAppointments from './pages/appointments/MyAppointments.jsx';
 import NewIssue from './pages/issues/NewIssue.jsx';
 import OfficerAppointments from './pages/appointments/OfficerAppointments.jsx';
+import OfficerCertificateRequests from './pages/certificates/OfficerCertificateRequests.jsx';
 import NewCertificateRequest from './pages/certificates/NewCertificateRequest.jsx';
 import MyCertificateRequests from './pages/certificates/MyCertificateRequests.jsx';
 
@@ -30,6 +31,7 @@ export default function App() {
 
         <Route element={<ProtectedRoute roles={['OFFICER', 'ADMIN']} />}>
           <Route path="sluzbenik/termini" element={<OfficerAppointments />} />
+          <Route path="sluzbenik/izvodi" element={<OfficerCertificateRequests />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
