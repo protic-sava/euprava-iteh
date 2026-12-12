@@ -18,6 +18,8 @@ export const navigation = {
     { to: '/sluzbenik/prijave', label: 'Prijave' },
   ],
   ADMIN: [
+    { to: '/admin', label: 'Administracija', end: true },
+    { to: '/admin/korisnici', label: 'Korisnici' },
     { to: '/sluzbenik/termini', label: 'Termini' },
     { to: '/sluzbenik/izvodi', label: 'Izvodi' },
     { to: '/sluzbenik/prijave', label: 'Prijave' },

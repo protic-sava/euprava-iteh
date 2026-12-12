@@ -13,6 +13,10 @@ import IssuesMap from './pages/issues/IssuesMap.jsx';
 import IssueDetails from './pages/issues/IssueDetails.jsx';
 import OfficerAppointments from './pages/appointments/OfficerAppointments.jsx';
 import OfficerIssues from './pages/issues/OfficerIssues.jsx';
+import AdminDashboard from './pages/admin/AdminDashboard.jsx';
+import AdminUsers from './pages/admin/AdminUsers.jsx';
+import AdminStations from './pages/admin/AdminStations.jsx';
+import AdminCategories from './pages/admin/AdminCategories.jsx';
 import OfficerCertificateRequests from './pages/certificates/OfficerCertificateRequests.jsx';
 import NewCertificateRequest from './pages/certificates/NewCertificateRequest.jsx';
 import MyCertificateRequests from './pages/certificates/MyCertificateRequests.jsx';
@@ -43,6 +47,13 @@ export default function App() {
           <Route path="sluzbenik/termini" element={<OfficerAppointments />} />
           <Route path="sluzbenik/izvodi" element={<OfficerCertificateRequests />} />
           <Route path="sluzbenik/prijave" element={<OfficerIssues />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['ADMIN']} />}>
+          <Route path="admin" element={<AdminDashboard />} />
+          <Route path="admin/korisnici" element={<AdminUsers />} />
+          <Route path="admin/uprave" element={<AdminStations />} />
+          <Route path="admin/kategorije" element={<AdminCategories />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
