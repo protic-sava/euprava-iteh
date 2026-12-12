@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { Alert, EmptyState, PageHeader, Spinner } from '../../components/ui.jsx';
@@ -12,14 +12,17 @@ export default function MyAppointments() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(location.state?.success || '');
 
-  const load = () =>
-    api('/appointments/my')
-      .then(setAppointments)
-      .catch((err) => setError(err.message));
+  const load = useCallback(
+    () =>
+      api('/appointments/my')
+        .then(setAppointments)
+        .catch((err) => setError(err.message)),
+    [],
+  );
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   const cancel = async (appointment) => {
     if (!window.confirm(`Da li želite da otkažete termin ${formatDate(appointment.date)} u ${appointment.time}?`)) {

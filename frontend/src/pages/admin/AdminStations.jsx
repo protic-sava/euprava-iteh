@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../api/client.js';
 import { Alert, FieldError, PageHeader, Spinner } from '../../components/ui.jsx';
 import Modal from '../../components/Modal.jsx';
@@ -99,14 +99,17 @@ export default function AdminStations() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const load = () =>
-    api('/admin/stations')
-      .then(setStations)
-      .catch((err) => setError(err.message));
+  const load = useCallback(
+    () =>
+      api('/admin/stations')
+        .then(setStations)
+        .catch((err) => setError(err.message)),
+    [],
+  );
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   return (
     <div>

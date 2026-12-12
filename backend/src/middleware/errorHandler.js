@@ -5,7 +5,6 @@ export function notFoundHandler(req, res) {
   res.status(404).json({ message: `Ruta ${req.method} ${req.originalUrl} ne postoji.` });
 }
 
-// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, _next) {
   // remove an uploaded file if the request failed after the upload
   if (req.file?.path) {
