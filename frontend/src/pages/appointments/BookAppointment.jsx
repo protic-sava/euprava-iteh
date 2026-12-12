@@ -19,6 +19,7 @@ export default function BookAppointment() {
   const [error, setError] = useState('');
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     api('/stations')
@@ -41,7 +42,7 @@ export default function BookAppointment() {
     return () => {
       cancelled = true;
     };
-  }, [form.stationId, form.date]);
+  }, [form.stationId, form.date, reloadKey]);
 
   const set = (name, value) => setForm((f) => ({ ...f, [name]: value }));
 
@@ -56,6 +57,8 @@ export default function BookAppointment() {
     } catch (err) {
       setError(err.message);
       setErrors(err.fieldErrors());
+      // slot was taken in the meantime, refresh availability
+      if (err.status === 409) setReloadKey((k) => k + 1);
     } finally {
       setSubmitting(false);
     }
