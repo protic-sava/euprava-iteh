@@ -36,6 +36,7 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run lint
+      - run: npm test
       - name: Run migrations
         run: npm run migrate
       - name: Seed database
