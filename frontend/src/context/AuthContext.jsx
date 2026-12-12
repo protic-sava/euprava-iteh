@@ -7,10 +7,19 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => Boolean(tokenStorage.get()));
 
-  const logout = useCallback(() => {
+  const clearSession = useCallback(() => {
     tokenStorage.clear();
     setUser(null);
   }, []);
+
+  const logout = useCallback(async () => {
+    try {
+      await api('/auth/logout', { method: 'POST' });
+    } catch {
+      // the session is cleared locally even if the server is unreachable
+    }
+    clearSession();
+  }, [clearSession]);
 
   useEffect(() => {
     if (!tokenStorage.get()) return;
@@ -21,15 +30,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    window.addEventListener('auth:expired', logout);
-    return () => window.removeEventListener('auth:expired', logout);
-  }, [logout]);
+    window.addEventListener('auth:expired', clearSession);
+    return () => window.removeEventListener('auth:expired', clearSession);
+  }, [clearSession]);
 
-  const handleAuth = ({ token, user: u }) => {
+  const handleAuth = useCallback(({ token, user: u }) => {
     tokenStorage.set(token);
     setUser(u);
     return u;
-  };
+  }, []);
 
   const login = async (email, password) =>
     handleAuth(await api('/auth/login', { method: 'POST', body: { email, password } }));
@@ -38,7 +47,7 @@ export function AuthProvider({ children }) {
     handleAuth(await api('/auth/register', { method: 'POST', body: data }));
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser, handleAuth }}>
       {children}
     </AuthContext.Provider>
   );

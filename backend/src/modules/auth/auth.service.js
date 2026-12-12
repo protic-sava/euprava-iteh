@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { config } from '../../config.js';
 import { query } from '../../db/pool.js';
-import { conflict, notFound, unauthorized } from '../../utils/httpError.js';
+import { badRequest, conflict, notFound, unauthorized } from '../../utils/httpError.js';
 
 const SALT_ROUNDS = 10;
 
@@ -18,8 +18,10 @@ export const toUserDto = (row) => ({
   createdAt: row.created_at,
 });
 
-const signToken = (user) =>
-  jwt.sign({ sub: user.id, role: user.role }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
+const signToken = (row) =>
+  jwt.sign({ sub: row.id, role: row.role, tv: row.token_version }, config.jwtSecret, {
+    expiresIn: config.jwtExpiresIn,
+  });
 
 export async function register(data) {
   const existing = await query('SELECT email, jmbg FROM users WHERE email = $1 OR jmbg = $2', [
@@ -41,8 +43,7 @@ export async function register(data) {
     [data.firstName, data.lastName, data.jmbg, data.email, data.phone || null, passwordHash],
   );
 
-  const user = toUserDto(rows[0]);
-  return { token: signToken(user), user };
+  return { token: signToken(rows[0]), user: toUserDto(rows[0]) };
 }
 
 export async function login({ email, password }) {
@@ -57,12 +58,37 @@ export async function login({ email, password }) {
     throw unauthorized('Vaš nalog je deaktiviran. Obratite se administratoru.');
   }
 
-  const user = toUserDto(row);
-  return { token: signToken(user), user };
+  return { token: signToken(row), user: toUserDto(row) };
+}
+
+export async function logout(userId) {
+  await query('UPDATE users SET token_version = token_version + 1 WHERE id = $1', [userId]);
 }
 
 export async function getProfile(userId) {
   const { rows } = await query('SELECT * FROM users WHERE id = $1', [userId]);
   if (!rows[0]) throw notFound('Korisnik ne postoji.');
   return toUserDto(rows[0]);
+}
+
+export async function updateProfile(userId, { phone }) {
+  const { rows } = await query('UPDATE users SET phone = $2 WHERE id = $1 RETURNING *', [userId, phone || null]);
+  return toUserDto(rows[0]);
+}
+
+export async function changePassword(userId, { currentPassword, newPassword }) {
+  const { rows } = await query('SELECT * FROM users WHERE id = $1', [userId]);
+  const row = rows[0];
+  if (!(await bcrypt.compare(currentPassword, row.password_hash))) {
+    throw badRequest('Trenutna lozinka nije ispravna.', [
+      { field: 'currentPassword', message: 'Trenutna lozinka nije ispravna.' },
+    ]);
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
+  const updated = await query(
+    `UPDATE users SET password_hash = $2, token_version = token_version + 1 WHERE id = $1 RETURNING *`,
+    [userId, passwordHash],
+  );
+  return { token: signToken(updated.rows[0]), user: toUserDto(updated.rows[0]) };
 }

@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Profile from './pages/Profile.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import BookAppointment from './pages/appointments/BookAppointment.jsx';
 import MyAppointments from './pages/appointments/MyAppointments.jsx';
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="mapa" element={<IssuesMap />} />
 
         <Route element={<ProtectedRoute />}>
+          <Route path="profil" element={<Profile />} />
           <Route path="prijave/:id" element={<IssueDetails />} />
         </Route>
 

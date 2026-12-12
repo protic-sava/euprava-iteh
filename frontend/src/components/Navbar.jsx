@@ -33,9 +33,9 @@ export default function Navbar() {
 
   const links = navigation[user?.role || 'guest'];
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
     setOpen(false);
+    await logout();
     navigate('/prijava');
   };
 
