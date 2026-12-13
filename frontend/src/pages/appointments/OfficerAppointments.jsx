@@ -28,7 +28,7 @@ const ACTIONS = {
 
 export default function OfficerAppointments() {
   const [stations, setStations] = useState([]);
-  const [filters, setFilters] = useState({ stationId: '', date: isoDate(new Date()), status: '' });
+  const [filters, setFilters] = useState({ stationId: '', date: '', status: '' });
   const [appointments, setAppointments] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -81,7 +81,16 @@ export default function OfficerAppointments() {
           <label className="label" htmlFor="date">
             Datum
           </label>
-          <input id="date" name="date" type="date" className="input" value={filters.date} onChange={setFilter} />
+          <div className="flex gap-2">
+            <input id="date" name="date" type="date" className="input" value={filters.date} onChange={setFilter} />
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setFilters((f) => ({ ...f, date: f.date === today ? '' : today }))}
+            >
+              {filters.date === today ? 'Svi dani' : 'Danas'}
+            </button>
+          </div>
         </div>
         <div>
           <label className="label" htmlFor="status">
