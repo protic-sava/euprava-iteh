@@ -1,4 +1,20 @@
+import { z } from 'zod';
 import { badRequest } from '../utils/httpError.js';
+
+// default zod messages are in English, schemas override them where a specific message is needed
+z.setErrorMap((issue, ctx) => {
+  if (issue.code === z.ZodIssueCode.invalid_type) {
+    const missing = ['undefined', 'null', 'nan'].includes(issue.received);
+    return { message: missing ? 'Polje je obavezno.' : 'Neispravna vrednost.' };
+  }
+  if (issue.code === z.ZodIssueCode.invalid_enum_value) {
+    return { message: 'Izabrana vrednost nije dozvoljena.' };
+  }
+  if (issue.code === z.ZodIssueCode.too_big && issue.type === 'string') {
+    return { message: `Najviše ${issue.maximum} karaktera.` };
+  }
+  return { message: ctx.defaultError };
+});
 
 export const validate = (schemas) => (req, res, next) => {
   for (const key of ['params', 'query', 'body']) {
