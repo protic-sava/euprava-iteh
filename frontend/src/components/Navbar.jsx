@@ -7,20 +7,20 @@ import { CloseIcon, LogoutIcon, MenuIcon, UserIcon } from './icons.jsx';
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5">
+    <Link to="/" className="flex shrink-0 items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-lg font-bold text-white">
         e
       </span>
       <span className="leading-tight">
         <span className="block text-base font-bold text-slate-900 dark:text-white">eUprava</span>
-        <span className="block text-[11px] text-slate-500 dark:text-slate-400">Servisi za građane</span>
+        <span className="block whitespace-nowrap text-[11px] text-slate-500 dark:text-slate-400">Servisi za građane</span>
       </span>
     </Link>
   );
 }
 
 const linkClass = ({ isActive }) =>
-  `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+  `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
     isActive
       ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300'
       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
@@ -58,13 +58,14 @@ export default function Navbar() {
             <div className="hidden items-center gap-2 lg:flex">
               <Link
                 to="/profil"
+                title={`${user.firstName} ${user.lastName}`}
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <UserIcon className="h-4 w-4" />
-                <span className="font-medium">
+                <span className="hidden whitespace-nowrap font-medium xl:inline">
                   {user.firstName} {user.lastName}
                 </span>
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                <span className="hidden rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400 xl:inline">
                   {ROLE_LABELS[user.role]}
                 </span>
               </Link>
